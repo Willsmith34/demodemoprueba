@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ArrowRight,
   Award,
@@ -7,12 +7,16 @@ import {
   CalendarDays,
   GraduationCap,
   HeartHandshake,
+  KeyRound,
   Layers,
   MessageSquareQuote,
   MessagesSquare,
   Plus,
   Sparkles,
+  Sprout,
+  TreeDeciduous,
   TrendingUp,
+  UserCheck,
   Users,
   Wrench,
 } from "lucide-react";
@@ -23,7 +27,6 @@ import {
   CallToAction,
   CardGrid,
   type CardItem,
-  Pending,
   Section,
   buttonPrimary,
   mailto,
@@ -53,26 +56,75 @@ const disciplines = [
     title: "Psicología",
     text: "Comprensión de pensamientos, emociones y comportamientos, con fundamentos de la terapia cognitivo-conductual",
     icon: Brain,
+    color: "#9cc5bd",
   },
   {
     title: "Psicología Positiva",
     text: "Fortalezas, Sentido de vida, emociones positivas, estado de Flow",
     icon: HeartHandshake,
+    color: "#e6b45c",
   },
   {
     title: "Neurociencias",
     text: "Entender cómo funciona nuestro cerebro para aprovechar su potencial",
     icon: Sparkles,
+    color: "#8ea6bb",
   },
   {
     title: "Coaching Ontológico",
     text: "lenguaje, observador, emociones, toma de conciencia y acción",
     icon: MessagesSquare,
+    color: "#e0805f",
   },
   {
     title: "Herramientas prácticas",
     text: "ejercicios, planificación y seguimiento para transformar aprendizajes en acciones concretas.",
     icon: Wrench,
+    color: "#9db596",
+  },
+];
+
+const formationSteps = [
+  {
+    title: "Comprender",
+    text: "los fundamentos del Coaching Positivo y las disciplinas que lo integran.",
+    icon: BookOpenCheck,
+  },
+  {
+    title: "Aplicar",
+    text: "el Método CULTIVA y sus herramientas en procesos de desarrollo humano.",
+    icon: Sprout,
+  },
+  {
+    title: "Desarrollar",
+    text: "habilidades de escucha, comunicación, preguntas poderosas y acompañamiento.",
+    icon: KeyRound,
+  },
+  {
+    title: "Practicar",
+    text: "llevar los conocimientos a situaciones reales y entrenar tu manera de acompañar.",
+    icon: UserCheck,
+  },
+  {
+    title: "Integrar",
+    text: "una mirada más consciente, positiva y responsable del desarrollo de las personas.",
+    icon: TreeDeciduous,
+  },
+];
+
+const editions = [
+  {
+    title: "3era Cohorte Certificación Internacional en Coaching Positivo",
+    date: "Marzo 2027",
+  },
+  { title: "3era Cohorte Líder Coach Positivo", date: "Febrero 2027" },
+];
+
+const testimonials = [
+  {
+    quote:
+      "Quiero compartir con vos que hoy pude SER VALIENTE!! y ser muy consciente de MI valor. Todo esto ha sido posible gracias a haber realizado la Certificación de Coaching +, a tu ayuda como coach y todo su acompañamiento. Estoy mas que agradecida con vos por todo lo que me han enseñado y también conmigo por atreverme!!",
+    author: "Adriana",
   },
 ];
 
@@ -112,6 +164,16 @@ const faqs = [
       "Escríbenos indicando el programa que te interesa y te enviaremos la información disponible.",
   },
 ];
+
+function KnowMore() {
+  return (
+    <div className="mt-10">
+      <Link to="/contacto" className={buttonPrimary}>
+        Quiero saber más <ArrowRight size={16} aria-hidden="true" />
+      </Link>
+    </div>
+  );
+}
 
 function Escuela() {
   return (
@@ -172,18 +234,22 @@ function Escuela() {
           <p className="text-muted-foreground">
             Por eso integramos distintas disciplinas y herramientas:
           </p>
-          <ul className="space-y-4">
-            {disciplines.map(({ title, text, icon: Icon }) => (
-              <li key={title} className="flex items-start gap-4">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent/10 text-accent-ink">
-                  <Icon size={20} strokeWidth={1.75} aria-hidden="true" />
-                </span>
-                <p className="pt-2 text-muted-foreground">
-                  <strong className="font-semibold text-foreground">{title}:</strong> {text}
-                </p>
-              </li>
-            ))}
-          </ul>
+        </Reveal>
+        <ul className="my-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+          {disciplines.map(({ title, text, icon: Icon, color }, i) => (
+            <Reveal key={title} as="li" delay={i * 60}>
+              <div
+                className="flex h-full flex-col items-center rounded-2xl p-5 text-center text-ecp-navy shadow-[0_14px_30px_-22px_rgba(11,21,33,0.6)]"
+                style={{ backgroundColor: color }}
+              >
+                <Icon size={40} strokeWidth={1.4} aria-hidden="true" />
+                <h3 className="mt-4 text-base font-bold leading-tight">{title}</h3>
+                <p className="mt-3 text-sm leading-snug">{text}</p>
+              </div>
+            </Reveal>
+          ))}
+        </ul>
+        <Reveal className="max-w-3xl space-y-5 leading-relaxed">
           <p className="text-muted-foreground">
             No buscamos formar coaches que repitan fórmulas. Buscamos desarrollar profesionales
             capaces de acompañar procesos con criterio, responsabilidad y humanidad.
@@ -206,18 +272,56 @@ function Escuela() {
 
       {/* Certification, highlighted in navy */}
       <section id="programas" className="ecp-dark">
-        <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-20 md:grid-cols-[auto_1fr]">
+        <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 pb-14 pt-20 md:grid-cols-[auto_1fr]">
           <span className="flex h-28 w-28 items-center justify-center rounded-full border-4 border-ecp-lime text-ecp-lime">
             <Award size={52} strokeWidth={1.5} aria-hidden="true" />
           </span>
           <Reveal>
-            <p className="eyebrow">Formación certificada</p>
+            <p className="eyebrow">Formación Profesional</p>
             <h2 className="mt-3 text-4xl sm:text-5xl">Certificación en Coaching Positivo</h2>
-            <p className="mt-4 max-w-2xl leading-relaxed text-muted-foreground">
-              La formación base de la Escuela, construida sobre el Método CULTIVA, con práctica
-              supervisada.
-            </p>
-            <ul className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-4 max-w-2xl space-y-4 leading-relaxed text-muted-foreground">
+              <p>
+                Aprende a acompañar procesos de transformación personal y profesional con una
+                metodología propia que integra psicología, coaching, psicología positiva y
+                neurociencias.
+              </p>
+              <p>
+                A través del <strong className="text-foreground">Método CULTIVA</strong>,
+                desarrollarás conocimientos, habilidades y herramientas para facilitar procesos de
+                autoconocimiento, bienestar, cambio y desarrollo humano.
+              </p>
+              <p>
+                Una formación que combina fundamentos, clases, ejercicios, aplicación práctica y
+                espacios de acompañamiento para que no solo aprendas la metodología, sino que puedas
+                llevarla a la práctica.
+              </p>
+            </div>
+          </Reveal>
+        </div>
+        <div className="mx-auto max-w-6xl px-5 pb-20">
+          <Reveal>
+            <h3 className="text-center font-display text-3xl uppercase text-ecp-lime sm:text-4xl">
+              En esta formación vas a:
+            </h3>
+          </Reveal>
+          <ol className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            {formationSteps.map(({ title, text, icon: Icon }, i) => (
+              <Reveal
+                key={title}
+                as="li"
+                delay={i * 60}
+                className="flex flex-col items-center rounded-2xl bg-black p-6 text-center"
+              >
+                <Icon size={56} strokeWidth={1.25} className="text-ecp-lime" aria-hidden="true" />
+                <p className="mt-5 font-display text-xl uppercase text-ecp-lime">
+                  {i + 1}. {title}
+                </p>
+                <p className="mt-2 text-sm leading-snug text-ecp-cream">{text}</p>
+              </Reveal>
+            ))}
+          </ol>
+          <Reveal>
+            <ul className="mt-10 flex flex-wrap justify-center gap-3">
               {certification.map(({ icon: Icon, label }) => (
                 <li
                   key={label}
@@ -233,27 +337,42 @@ function Escuela() {
 
       <Section eyebrow="Otros programas y cursos" title="Más formas de seguir aprendiendo">
         <CardGrid items={programs} />
+        <KnowMore />
       </Section>
 
       <Section tinted eyebrow="Calendario" title="Próximas ediciones">
-        <div className="flex items-start gap-4">
-          <CalendarDays size={28} className="mt-6 shrink-0 text-accent-ink" aria-hidden="true" />
-          <div className="flex-1">
-            <Pending>Las fechas de las próximas ediciones.</Pending>
-          </div>
-        </div>
+        <ul className="grid gap-4 md:grid-cols-2">
+          {editions.map(({ title, date }, i) => (
+            <Reveal
+              key={title}
+              as="li"
+              delay={i * 60}
+              className="flex items-start gap-5 rounded-2xl border border-border bg-card p-7"
+            >
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-ecp-navy text-ecp-lime">
+                <CalendarDays size={22} strokeWidth={1.75} aria-hidden="true" />
+              </span>
+              <div>
+                <p className="eyebrow">{date}</p>
+                <h3 className="mt-2 font-display text-xl">{title}</h3>
+              </div>
+            </Reveal>
+          ))}
+        </ul>
+        <KnowMore />
       </Section>
 
       <Section eyebrow="Testimonios" title="Lo que cuentan nuestros alumnos">
-        <div className="flex items-start gap-4">
-          <MessageSquareQuote
-            size={28}
-            className="mt-6 shrink-0 text-accent-ink"
-            aria-hidden="true"
-          />
-          <div className="flex-1">
-            <Pending>Testimonios reales de alumnos de la Escuela.</Pending>
-          </div>
+        <div className="grid gap-4 md:grid-cols-2">
+          {testimonials.map(({ quote, author }) => (
+            <Reveal key={author}>
+              <figure className="h-full rounded-2xl border border-border bg-card p-7">
+                <MessageSquareQuote size={28} className="text-accent-ink" aria-hidden="true" />
+                <blockquote className="mt-4 leading-relaxed">“{quote}”</blockquote>
+                <figcaption className="mt-5 font-semibold">— {author}</figcaption>
+              </figure>
+            </Reveal>
+          ))}
         </div>
       </Section>
 
